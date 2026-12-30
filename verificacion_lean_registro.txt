@@ -1,0 +1,10 @@
+REGISTRO DE COMPILACION LEAN 4.36.0
+Paquete: 208_Teorema_209_Phase191_Signed_Codigo01_MILO661_Bloque1_Mod7_Normas
+Modulos: Teorema209Phase191Signed.lean, Teorema209Phase191SignedVerificado.lean
+EXIT_1=0
+EXIT_2=0
+'Teorema209Phase191SignedVerificado.teorema_209_phase191_signed' depends on axioms: [propext, Quot.sound]
+'Teorema209Phase191SignedVerificado.motor1_regla_signo_mod16' depends on axioms: [propext, Quot.sound]
+'Teorema209Phase191SignedVerificado.motor2_necesidad_signo_a8' depends on axioms: [propext, Quot.sound]
+'Teorema209Phase191SignedVerificado.motor3_semiperiodo_paso8' depends on axioms: [propext, Quot.sound]
+'Teorema209Phase191SignedVerificado.teorema_maestro_209' depends on axioms: [propext, Quot.sound]

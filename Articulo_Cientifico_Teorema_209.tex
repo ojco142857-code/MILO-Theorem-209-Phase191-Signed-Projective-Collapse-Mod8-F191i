@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{4em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\newcommand{\tablacaption}[1]{\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Colapso proyectivo con signo de $h_{5,191}^a$ m\'odulo $8$ en $\F_{191}[i]$}\\[0.45em]
+{\large Teorema \#209 del \'Indice Maestro de MILO}\\[0.3em]
+{\small \path{MILO.CierreFamilia_5a_17_661.Bloque1.phase191_signed}}\\[0.75em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+Demostramos y certificamos formalmente en Lean 4.36.0 + Mathlib el Teorema \#209 del \'Indice Maestro de MILO (\path{phase191_signed}), procedente de \path{FORMAL_N3/Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean}. Para todo $a \in \N$, la potencia gaussiana $h_{5,191}^a$ en $\F_{191}[i]$ coincide con $h_{5,191}^{a \bmod 8}$ o con su opuesto $\mathrm{gn}(h_{5,191}^{a \bmod 8})$, comprimiendo toda la familia infinita $a \ge 1$ a ocho clases proyectivas.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos $3\times 3$ de cuadrados, $\F_{191}[i]$, semiper\'iodo $8$, familia $5^a \cdot 17 \cdot 661$, Lean 4.
+
+\section{Introducci\'on y alcance del resultado}
+
+En el Bloque~1 del C\'odigo~01 (\path{Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean}) dentro del ataque a $N_3$ ($\omega(E) = 3$) para cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos~\cite{Bremner,Cain,RomeYamagishi,AuelSinger}, el Teorema \#207 (\texttt{phase191}) redujo $h_{5,191}^a$ a $16$ estados m\'odulo $16$, y el Teorema \#208 (\texttt{phase7\_signed}) redujo $h_{5,7}^a$ a $2$ clases proyectivas m\'odulo signo. El Teorema \#209 (\texttt{phase191\_signed}) ejecuta el paso an\'alogo en $\F_{191}[i]$: gracias al semiper\'iodo $h_{5,191}^8 = (-1, 0)$, colapsa los $16$ estados a exactamente $8$ clases proyectivas m\'odulo signo.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#209 y extensi\'on estructural.}
+\begin{enumerate}
+\item \textbf{(Teorema \#209, \texttt{phase191\_signed})} $\forall a \in \N,\; \mathrm{gp}(h_{5,191}, a) = \mathrm{gp}(h_{5,191}, a \bmod 8) \lor \mathrm{gp}(h_{5,191}, a) = \mathrm{gn}(\mathrm{gp}(h_{5,191}, a \bmod 8))$.
+\item \textbf{(Motor 1)} Regla expl\'icita de signo: positivo si $a \bmod 16 < 8$, negativo ($\mathrm{gn}$) si $8 \le a \bmod 16 < 16$.
+\item \textbf{(Motor 2)} Necesidad del signo en $a = 8$: $h_{5,191}^8 = (-1, 0) \neq (1, 0) = h_{5,191}^{8 \bmod 8}$.
+\item \textbf{(Motor 3)} Semiper\'iodo universal de paso $8$: $\forall a \in \N,\; h_{5,191}^{a + 8} = \mathrm{gn}(h_{5,191}^a)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#209 demuestra incondicionalmente el colapso proyectivo con signo m\'odulo $8$ de $h_{5,191}^a$ en $\F_{191}[i]$ para todo $a \in \N$. No cierra por s\'i solo la familia $L = 5^a \cdot 17 \cdot 661$, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+
+\section{Semiper\'iodo $h_{5,191}^8 = (-1, 0)$ y cociente proyectivo de $8$ clases}
+
+Como $h_{5,191} = (15, 106) \in \F_{191}[i]$ tiene orden exactamente $16$ con $h_{5,191}^8 = (-1, 0)$, la multiplicaci\'on por $h_{5,191}^8$ act\'ua como la negaci\'on global $\mathrm{gn}(u, v) = (-u, -v)$ (Motor~3). Dado cualquier $a \in \N$, el Teorema \#207 reduce $h_{5,191}^a = h_{5,191}^{a \bmod 16}$, y la divisi\'on eucl\'idea de $a \bmod 16 \in \{0, \dots, 15\}$ entre $8$ separa exactamente dos mitades: $a \bmod 16 = a \bmod 8$ (signo $+$) y $a \bmod 16 = (a \bmod 8) + 8$ (signo $-$).
+
+\begin{center}
+\tablacaption{Tabla 1: Colapso proyectivo de los $16$ estados de $h_{5,191}^a$ en $8$ clases m\'odulo signo.}
+\smallskip
+{\footnotesize
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$r = a \bmod 8$ & $h_{5,191}^r$ ($a \bmod 16 = r$) & $h_{5,191}^{r+8}$ ($a \bmod 16 = r+8$) & Suma m\'od. $191$ & Rama en \#209 \\
+\hline
+$0$ & $(1, 0)$ & $(190, 0)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+$1$ & $(15, 106)$ & $(176, 85)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+$2$ & $(67, 124)$ & $(124, 67)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+$3$ & $(85, 176)$ & $(106, 15)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+$4$ & $(0, 190)$ & $(0, 1)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+$5$ & $(106, 176)$ & $(85, 15)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+$6$ & $(124, 124)$ & $(67, 67)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+$7$ & $(176, 106)$ & $(15, 85)$ & $(0, 0)$ & $+$ / $\mathrm{gn}$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+
+
+\section{Ubicaci\'on en el Programa MILO, niveles $N_k$ y arquitectura de las ocho sumas m\'agicas}
+
+Un cuadrado m\'agico $3\times 3$ de cuadrados perfectos estrictamente positivos se escribe mediante nueve enteros positivos dos a dos distintos $z_1, \dots, z_9 \in \Z_{>0}$ con $\gcd(z_1, \dots, z_9) = 1$, dispuestos en una matriz $M = (z_{ij}^2)_{1 \le i, j \le 3}$ cuyas tres filas, tres columnas y dos diagonales suman todas $3E^2$, siendo $E^2$ la entrada central. En coordenadas centradas alrededor de $E^2$, las cuatro parejas sim\'etricas respecto al centro satisfacen simult\'aneamente
+\[
+z_k^2 + z_{10-k}^2 = 2 E^2 \qquad (k = 1, 2, 3, 4),
+\]
+lo cual obliga a que todo factor primo impar de $E$ que divida a diferencias no triviales sea congruente con $1 \pmod{4}$ y gobierna la descomposici\'on en el anillo de enteros gaussianos $\Z[i]$. El Programa MILO estratifica el problema seg\'un $\omega(E)$ (n\'umero de primos distintos $p \equiv 1 \pmod{4}$ del centro): los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados, y el bloque de investigaci\'on actual aborda sistem\'aticamente las ramas, familias infinitas y cajas residuales del Nivel~3 ($N_3$, $\omega(E) = 3$).
+
+\begin{center}
+\tablacaption{Tabla de contexto MILO: Estratificaci\'on del problema $9/9$ estrictamente positivo por niveles $N_k$.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{2.2cm}|p{3.2cm}|p{3.8cm}|p{4.6cm}|}
+\hline
+Nivel MILO & Soporte del centro $E$ & Estado en MILO & Referencias y control \\
+\hline
+Nivel 1 ($N_1$) & $\omega(E) = 1$ ($p \equiv 1 \bmod 4$) & Cerrado formalmente & Sin soluciones $9/9$ primitivas \\
+Nivel 2 ($N_2$) & $\omega(E) = 2$ ($p_1 p_2$) & Cerrado formalmente & Centros testigo $221, 325, 425$ \\
+Nivel 3 ($N_3$) & $\omega(E) = 3$ ($p_1 p_2 p_3$) & Frontera activa (este trabajo) & Ramas $c = 1, 2, 3$ y bloques \\
+Nivel $\ge 4$ & $\omega(E) \ge 4$ & Abierto en $9/9$ & Fuera del alcance de este teorema \\
+\hline
+\end{tabular}}
+\end{center}
+
+Cada teorema certificado en el \'Indice Maestro constituye un eslab\'on verificable e independiente dentro de esta arquitectura, ya sea cerrando una rama de obstrucci\'on local, acotando una caja diof\'antica o auditando un paso algebraico de descenso. Asimismo, toda construcci\'on o criba se contrasta frente al cuadrado m\'agico $7/9$ de referencia (AB1) y a los centros $221$, $325$ y $425$, asegurando que ninguna rotaci\'on, reflexi\'on ni reescalamiento trivial se confunda con un testigo genuino.
+
+En t\'erminos metodol\'ogicos, el flujo de trabajo de MILO exige cuatro garant\'ias concurrentes antes de incorporar un resultado al \'Indice Maestro: (i) declaraci\'on expl\'icita del dominio aritm\'etico ($\Z$, $\N$ o $\Z/m\Z$) y de las condiciones de positividad estricta $+z^2 > 0$, distinci\'on y primitividad; (ii) derivaci\'on algebraica completa sin saltos l\'ogicos ni fuerza bruta ciega; (iii) auditor\'ia independiente en aritm\'etica exacta de Python/SymPy sobre identidades, fronteras y contraejemplos de necesidad; y (iv) certificaci\'on formal en Lean 4.36.0 + Mathlib con cero \texttt{sorry}, cero \texttt{sorryAx}, ausencia de \texttt{native\_decide} y trazabilidad de axiomas mediante \texttt{\#print axioms}.
+
+\medskip
+\noindent\textbf{Deduplicaci\'on por simetr\'ia di\'edrica $D_4$ y criterio de novedad.}
+Dado cualquier cuadrado m\'agico $3\times 3$, el grupo di\'edrico $D_4$ de orden $8$ (cuatro rotaciones y cuatro reflexiones) y los cambios de escala homog\'eneos $z_j \mapsto \lambda z_j$ ($\lambda \in \Z_{>0}$) generan soluciones equivalentes. En MILO, todo candidato se reduce primero por primitividad ($\gcd(z_1, \dots, z_9) = 1$) y se normaliza m\'odulo $D_4$, distinguiendo expl\'icitamente cuadrados perfectos estrictamente positivos ($+z^2 > 0$) de extensiones con signo o gaussianas. Este protocolo evita falsos positivos y garantiza que cada exclusi\'on o cota certificada en $N_3$ act\'ue sobre el espacio genuino de \'orbitas primitivas.
+
+\begin{center}
+\tablacaption{Tabla de axiomas est\'andar: Interpretaci\'on de las salidas de \texttt{\#print axioms} en Lean 4.36.0.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{3.4cm}|p{5.6cm}|p{5.0cm}|}
+\hline
+Axioma en Lean 4 & Significado fundacional & Estatus en MILO \\
+\hline
+\texttt{propext} & Extensionalidad proposicional ($P \leftrightarrow Q \implies P = Q$) & Est\'andar, aceptado \\
+\texttt{Quot.sound} & Correcci\'on de tipos cociente (\texttt{ZMod}, $\Z$) & Est\'andar, aceptado \\
+\texttt{Classical.choice} & Elecci\'on cl\'asica (t\'acticas \texttt{linarith}/\texttt{omega}) & Est\'andar, aceptado \\
+\texttt{sorryAx} / \texttt{ofReduceBool} & Prueba incompleta o \texttt{native\_decide} & \textbf{Prohibido ($0$ ocurrencias)} \\
+\hline
+\end{tabular}}
+\end{center}
+
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib y auditor\'ia SymPy}
+
+La certificaci\'on formal del Teorema \#209 sigue una arquitectura modular en dos capas dise\~nada para maximizar la transparencia y reproducibilidad:
+\begin{enumerate}
+\item \textbf{Extracto puro autocontenido:} el archivo fuente Lean del extracto preserva fielmente las definiciones y el enunciado original de \path{FORMAL_N3/Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean} (L118--L126), con importaciones focalizadas de Mathlib y compilaci\'on en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}).
+\item \textbf{M\'odulo de puente y motores:} el archivo verificado importa el extracto compilado, expone el puente algebraico directo al Teorema \#209, demuestra los motores estructurales de optimidad, testigos y necesidad de hip\'otesis, ensambla el Teorema Maestro y ejecuta \texttt{\#print axioms} sobre cada declaraci\'on.
+\item \textbf{Auditor\'ia independiente en SymPy:} todas las identidades simb\'olicas, factorizaciones, residuos modulares, testigos y contraejemplos han sido recalculados en aritm\'etica exacta de Python/SymPy de forma independiente a Lean 4.
+\end{enumerate}
+
+La compilaci\'on en serie confirm\'o \texttt{EXIT\_CODE = 0} en ambos archivos, cero ocurrencias de \texttt{sorry} y \texttt{sorryAx}, ausencia absoluta de \texttt{native\_decide} y dependencia exclusiva de los axiomas est\'andar de Lean 4 (\texttt{propext}, \texttt{Quot.sound} y, cuando intervienen t\'acticas cl\'asicas, \texttt{Classical.choice}).
+
+\begin{center}
+\tablacaption{Tabla final: Correspondencia formal en Lean 4.36.0 + Mathlib para el Teorema \#209.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{6.1cm}|p{5.0cm}|p{3.1cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas (\texttt{\#print axioms}) \\
+\hline
+\path{teorema_209_phase191_signed} & Puente directo al Teorema \#209 & Est\'andar (ver log) \\
+\path{motor1_regla_signo_mod16} & Regla de signo seg\'un $a \bmod 16$ & Est\'andar (ver log) \\
+\path{motor2_necesidad_signo_a8} & Testigo $a = 8$ (necesidad del signo) & Est\'andar (ver log) \\
+\path{motor3_semiperiodo_paso8} & Semiper\'iodo universal $a + 8$ & Est\'andar (ver log) \\
+\path{teorema_maestro_209} & Conjunci\'on maestra del Teorema \#209 & Est\'andar (ver log) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297.
+\bibitem{Cain} A. J. Cain, \emph{Nine squares in a $3\times 3$ magic square}, notas de investigaci\'on y s\'intesis del problema cl\'asico.
+\bibitem{RomeYamagishi} N. Rome y S. Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, 2024.
+\bibitem{AuelSinger} A. Auel y N. Singer, \emph{Arithmetic geometry of magic squares of squares}, 2024.
+\bibitem{MILOsrc} G. A. Rojas Avil\'es, \emph{Fuente formal en MILO: \path{FORMAL_N3/Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean} (L118--L126)}, Honda, Tolima, 2026.
+\bibitem{MILOdemo} G. A. Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#209 de MILO}, documento adjunto, 30 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}
